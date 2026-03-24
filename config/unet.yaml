@@ -1,0 +1,44 @@
+# General Settings
+experiment_name: "unet"
+device: "cuda"
+gpu_ids: [0]
+seed: 42
+
+# Data Settings
+data_dir: "./data"
+metadata_json: "./metadata.json"
+input_size: [512, 512] # Baseline resolution
+num_folds: 5
+
+# Model Settings
+model_name: "MultiTaskUNet"
+in_channels: 3
+num_classes_seg: 1
+num_classes_cls: 7
+use_instance_norm: false
+use_leaky_relu: false
+
+# Training Settings
+batch_size: 8
+epochs: 80
+learning_rate: 1.0e-4
+warmup_epochs: 10
+weight_decay: 1.0e-5
+log_interval: 1           # Log every batch
+eval_interval: 10         # Evaluate every X epochs
+early_stopping_patience: 5 # Stop if no improvement in 5 epochs
+use_focal_loss: true     # Recommended for imbalanced classes
+deep_supervision: false
+
+# Loss Settings
+loss_weights:
+  segmentation: 1.0
+  classification: 0.5
+
+# Augmentation Settings
+augmentation:
+  rotate: 15
+  scale: [0.8, 1.2]
+  mirror: true
+  brightness: 0.2
+  contrast: 0.2
